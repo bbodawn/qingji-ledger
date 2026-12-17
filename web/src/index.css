@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== 三套漫画手账主题 ==================== */
+
+/* 1. 复古绘本（默认） */
+:root,
+[data-theme='retro'] {
+  --bg-paper: #faf6f0;
+  --dot-color: rgba(45, 41, 38, 0.11);
+  --dot-size: 1.4px;
+  --dot-gap: 16px;
+  --ink: #2d2926;
+  --ink-muted: #6e655e;
+  --card-bg: #fffdf8;
+  --card-hero: #fff3c4;
+  --card-sub: #f5ecdc;
+  --accent: #f4c452;
+  --necessary: #6e9c7b;
+  --necessary-soft: #e3f0e6;
+  --impulsive: #d95d4e;
+  --impulsive-soft: #fbe5e2;
+  --warn: #e68a2e;
+  --warn-soft: #fef0de;
+  --pie-1: #d95d4e;
+  --pie-2: #f4c452;
+  --pie-3: #6e9c7b;
+  --pie-4: #5b8fb9;
+  --pie-5: #b983b5;
+  --pie-6: #c7a98d;
+}
+
+/* 2. 奶油抹茶 */
+[data-theme='matcha'] {
+  --bg-paper: #f4f7f2;
+  --dot-color: rgba(31, 48, 39, 0.11);
+  --dot-size: 1.4px;
+  --dot-gap: 16px;
+  --ink: #1f3027;
+  --ink-muted: #536b5d;
+  --card-bg: #fcfefb;
+  --card-hero: #e2efe0;
+  --card-sub: #eaf2e7;
+  --accent: #9cc99e;
+  --necessary: #4a8b65;
+  --necessary-soft: #dcefe3;
+  --impulsive: #f07152;
+  --impulsive-soft: #fde8e1;
+  --warn: #eb8a3e;
+  --warn-soft: #fef1e4;
+  --pie-1: #4a8b65;
+  --pie-2: #f07152;
+  --pie-3: #8dbf8f;
+  --pie-4: #e8b85b;
+  --pie-5: #6c9ea8;
+  --pie-6: #a7b8a8;
+}
+
+/* 3. 黑白漫风 */
+[data-theme='manga'] {
+  --bg-paper: #ffffff;
+  --dot-color: rgba(17, 17, 17, 0.16);
+  --dot-size: 1.6px;
+  --dot-gap: 12px;
+  --ink: #111111;
+  --ink-muted: #555555;
+  --card-bg: #ffffff;
+  --card-hero: #f5f5f5;
+  --card-sub: #efefef;
+  --accent: #111111;
+  --necessary: #222222;
+  --necessary-soft: #ebebeb;
+  --impulsive: #e03131;
+  --impulsive-soft: #ffe3e3;
+  --warn: #e03131;
+  --warn-soft: #ffe3e3;
+  --pie-1: #e03131;
+  --pie-2: #111111;
+  --pie-3: #555555;
+  --pie-4: #8c8c8c;
+  --pie-5: #bdbdbd;
+  --pie-6: #dfdfdf;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  min-height: 100%;
+}
+
+/* 细腻网点纸背景 */
+body {
+  background-image: radial-gradient(var(--dot-color) var(--dot-size), transparent var(--dot-size));
+  background-size: var(--dot-gap) var(--dot-gap);
+  background-position: 0 0;
+}
+
+/* 黑白漫风卡片叠加轻漫画网点纹理 */
+[data-theme='manga'] .comic-hero-pattern {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.1) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+/* 漫画墨线边框与硬边缘阴影 */
+.comic-card {
+  background-color: var(--card-bg);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 16px;
+}
+
+.comic-card-hero {
+  background-color: var(--card-hero);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 20px;
+}
+
+.comic-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.comic-pill {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.comic-pill:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0 var(--ink);
+}
+
+.comic-input {
+  background-color: var(--card-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  outline: none;
+}
+
+.comic-input:focus {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* iPhone 安全区工具类 */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+/* 隐藏横向滚动条 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

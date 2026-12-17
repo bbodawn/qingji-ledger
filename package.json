@@ -1,0 +1,17 @@
+{
+  "name": "qingji-spending-brake",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=api run dev",
+    "dev:web": "npm --workspace=web run dev",
+    "test:api": "npm --workspace=api run test",
+    "build:api": "npm --workspace=api run typecheck",
+    "build:web": "npm --workspace=web run build",
+    "build": "npm run build:api && npm run build:web"
+  }
+}

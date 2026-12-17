@@ -1,0 +1,15 @@
+name = "qingji-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-14"
+
+# Cloudflare D1 数据库绑定
+# 执行 `npx wrangler d1 create qingji-db` 后，请将返回的 database_id 填到下方
+[[d1_databases]]
+binding = "DB"
+database_name = "qingji-db"
+database_id = "897b35e8-d5e8-4bd2-b062-552d3cfa3620"
+
+# 生产环境请通过以下命令设置双人密钥，切勿明文提交到仓库：
+# npx wrangler secret put API_KEY_ME
+# npx wrangler secret put API_KEY_PARTNER
+# 本地开发请复制 .dev.vars.example 为 .dev.vars 并配置这两个变量
